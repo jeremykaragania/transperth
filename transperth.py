@@ -46,6 +46,9 @@ user_api = api(
 # package. The method in which it is generated is OS specific. You can get your
 # device ID empirically using a proxy server with the Transperth app. It's
 # contained in the data of one of the first POST requests.
+#
+# NOTE: That's just how the app does it. We don't need to replicate it. See
+# authenticate_with_device_id to register arbitrary device IDs.
 device_id = None
 
 headers_base = {
@@ -64,6 +67,32 @@ data_base = {
     "AuthToken": None,
     "Email": None
 }
+
+# authenticate_with_device_id authenticates a device ID "d_id". On
+# authentication success, the response contains the JourneyPlanner API key.
+#
+# NOTE: The endpoint will register the device ID if it doesn't already exist.
+# So you can really use any device ID here as long as it's unique.
+def authenticate_with_device_id(d_id, os="", os_version="", vendor=""):
+    global device_id
+    data = dict(data_base)
+    data |= {
+        "authMode": 1,
+        "Device": {
+            "DeviceId": d_id,
+            "Os": os,
+            "OsVersion": os_version ,
+            "Vendor": vendor
+        }
+    }
+
+    r = requests.post(f"{authenticate_api.endpoint}/authenticate", headers=headers_base, data=json.dumps(data))
+    r_json = r.json()
+
+    params_base["ApiKey"] = data_base["ApiKey"] = journey_planner_api.key = r_json["jjpapikey"]
+    device_id = r_json["deviceID"]
+
+    return r
 
 # authenticate_with_user authenticates a user with an email address and a
 # password. On authentication success, the response contains an access token
@@ -115,26 +144,6 @@ def fetch_transaction_history(psn, from_date, to_date, max_transactions=500):
 # card; and if it the card is hidden.
 def get_smartrider_list():
     return requests.post(f"{authenticate_api.endpoint}/MyAccountGetSmartRiderList", headers=headers_base, data=json.dumps(data_base))
-
-# authenticate_with_device_id authenticates a device ID "d_id". On
-# authentication success, the response contains the JourneyPlanner API key.
-def authenticate_with_device_id(d_id):
-    global device_id
-    data = dict(data_base)
-    data |= {
-        "authMode": 1,
-        "Device": {
-            "DeviceId": d_id
-        }
-    }
-
-    r = requests.post(f"{authenticate_api.endpoint}/authenticate", headers=headers_base, data=json.dumps(data))
-    r_json = r.json()
-
-    params_base["ApiKey"] = data_base["ApiKey"] = journey_planner_api.key = r_json["jjpapikey"]
-    device_id = r_json["deviceID"]
-
-    return r
 
 # fetch_stops_near_me returns transit stops relative to a position, "lat", and
 # "long". The remaining request parameters: "max_distance", "max_stops", and
