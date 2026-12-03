@@ -151,7 +151,7 @@ For a live trip, you can fetch its realtime information:
 | Method | Description |
 | :--- | :--- |
 | `authenticate_with_device_id(d_id, os="", os_version="", vendor="")` | Authenticate with a device ID. |
-| `authenticate_with_user(email, password)` | Authenticate with Transperth account. |
+| `authenticate_with_user(email, password)` | Authenticate with a Transperth account. |
 | `check_available_reference_data()` | Fetch reference data the app primarily uses to build the map. |
 | `fetch_journeys(origin, destination, dt, return_notes=True, mapping_data_required=True, time_mode="LeaveAfter", max_changes=2147483648, max_distance=2000, transport_modes="Bus;Rail;Ferry", check_realtime=False, speed=4, max_journeys=5)` | Fetch possible journeys between two points. |
 | `fetch_route_lookup(code)` | Fetch route information from its code. |
@@ -160,7 +160,7 @@ For a live trip, you can fetch its realtime information:
 | `fetch_timetable_data(date, trips)` | Fetch timetable information from a list of trips. |
 | `fetch_transaction_history(psn, from_date, to_date, max_transactions=500)` | Fetch transaction history on Transperth Account. |
 | `fetch_realtime_trip(trip, date, is_mapping_data_returned=False, is_realtime_checked=True, return_notes=True)` | Fetch realtime information for a trip. |
-| `get_smartrider_list()` | Fetch SmartRiders linked to Transperth account. |
+| `get_smartrider_list()` | Fetch SmartRiders linked to a Transperth account. |
 
 ## License
 [MIT](LICENSE)
