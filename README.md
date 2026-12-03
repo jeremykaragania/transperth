@@ -1,5 +1,5 @@
 # Transperth
-A Transperth app web API.
+A reverse-engineered Transperth app API.
 
 You can directly interface with the APIs used by the Transperth app. The APIs,
 as named in the app's source code, include the JourneyPlanner, User, Realtime,
@@ -23,9 +23,10 @@ authentication is required to access the JourneyPlanner API, and account
 authentication is required to access the User API. No authentication is
 required to access the other APIs.
 
-Device ID is a misnomer as it's really just an arbitrary OneSignal External ID.
-You can find your actual device ID empirically with a proxy server and the
-Transperth app.
+You can use any value you want for your device ID and the endpoint will happily
+create a "device" for you. However, you should probably choose something unique
+that you can reuse. You can find your actual device ID in your device's settings
+or empirically with a proxy server and the Transperth app.
 
 Always authenticate with your device ID first:
 ```py
@@ -145,6 +146,21 @@ For a live trip, you can fetch its realtime information:
  'VehicleId': 'PAT-MOR-3106',
  'FleetNumber': '3106'}
 ```
+
+## API Reference
+| Method | Description |
+| :--- | :--- |
+| `authenticate_with_device_id(d_id, os="", os_version="", vendor="")` | Authenticate with a device ID. |
+| `authenticate_with_user(email, password)` | Authenticate with Transperth account. |
+| `check_available_reference_data()` | Fetch reference data the app primarily uses to build the map. |
+| `fetch_journeys(origin, destination, dt, return_notes=True, mapping_data_required=True, time_mode="LeaveAfter", max_changes=2147483648, max_distance=2000, transport_modes="Bus;Rail;Ferry", check_realtime=False, speed=4, max_journeys=5)` | Fetch possible journeys between two points. |
+| `fetch_route_lookup(code)` | Fetch route information from its code. |
+| `fetch_route_timetable(route, begin_date, end_date, return_notes=True)` | Fetch the timetable for a route over an interval. |
+| `fetch_stops_near_me(lat, long, max_distance=6500, max_stops=15, speed=4)` | Fetch stops near a point. |
+| `fetch_timetable_data(date, trips)` | Fetch timetable information from a list of trips. |
+| `fetch_transaction_history(psn, from_date, to_date, max_transactions=500)` | Fetch transaction history on Transperth Account. |
+| `fetch_realtime_trip(trip, date, is_mapping_data_returned=False, is_realtime_checked=True, return_notes=True)` | Fetch realtime information for a trip. |
+| `get_smartrider_list()` | Fetch SmartRiders linked to Transperth account. |
 
 ## License
 [MIT](LICENSE)
