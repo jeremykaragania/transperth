@@ -24,9 +24,10 @@ authentication is required to access the User API. No authentication is
 required to access the other APIs.
 
 You can use any value you want for your device ID and the endpoint will happily
-create a "device" for you. However, you should probably choose something unique
-that you can reuse. You can find your actual device ID in your device's settings
-or empirically with a proxy server and the Transperth app.
+create a "device" for you if it doesn't already exist. However, you should
+probably choose something unique that you can reuse later. You can find your
+actual device ID in your device's settings or empirically with a proxy server
+and the Transperth app.
 
 Always authenticate with your device ID first:
 ```py
