@@ -85,25 +85,7 @@ And like a route, each trip also has an ID:
 'PerthRestricted:6184804'
 ```
 
-A trip contains sorted stop information:
-```py
->>> stops = trip["TransitStops"]
->>> stops
-[...,
- {'__type': 'TransitStop:http://www.jeppesen.com/journeyplanner',
-  'DataSet': 'PerthRestricted',
-  'StopUid': 'PerthRestricted:11504',
-  'Description': 'Hospital Av Qeii Medical Centre Cat Id 115',
-  'Position': '-31.967328, 115.816768',
-  'Code': '11504',
-  'Zone': '1',
-  'SupportedModes': 'Bus',
-  'SupportedModeUids': '3',
-  'Routes': 'PerthRestricted:PAT-CIR-3593;PerthRestricted:PAT-MOR-3142;PerthRestricted:PAT-MOR-4246;PerthRestricted:SCT-CIR-3593;PerthRestricted:SCT-PCA-4066;PerthRestricted:SWA-CIR-3593;PerthRestricted:SWA-CLA-1644;PerthRestricted:SWA-CLA-1645;PerthRestricted:SWA-CLA-1657;PerthRestricted:SWA-CLA-1658;PerthRestricted:SWA-CLA-2982;PerthRestricted:SWA-CLA-3865;PerthRestricted:SWA-CLA-4319'},
- ...]
-```
-
-You can then find the correlating trip's stop timing information:
+A trip contains stop timing information:
 ```py
 >>> stop_timing = trip["TripStopTimings"]
 >>> stop_timing
@@ -153,7 +135,7 @@ For a live trip, you can fetch its realtime information:
 | :--- | :--- |
 | `authenticate_with_device_id(d_id, os="", os_version="", vendor="")` | Authenticate with a device ID. |
 | `authenticate_with_user(email, password)` | Authenticate with a Transperth account. |
-| `check_available_reference_data()` | Fetch reference data the app primarily uses to build the map. |
+| `check_available_reference_data()` | Fetch reference data which the app primarily uses to build the map. |
 | `fetch_journeys(origin, destination, dt, return_notes=True, mapping_data_required=True, time_mode="LeaveAfter", max_changes=2147483648, max_distance=2000, transport_modes="Bus;Rail;Ferry", check_realtime=False, speed=4, max_journeys=5)` | Fetch possible journeys between two points. |
 | `fetch_route_lookup(code)` | Fetch a route's information from its code. |
 | `fetch_route_timetable(route, begin_date, end_date, return_notes=True)` | Fetch the timetable for a route over an interval. |
